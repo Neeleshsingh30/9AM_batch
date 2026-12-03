@@ -65,3 +65,5 @@ where student_name = "yash";
 
 
 select * from students_data;
+
+select * from students_data;
