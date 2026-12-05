@@ -169,4 +169,3 @@ group by city;
 select city, COUNT(*) as max_student_count
 from students_data
 group by city;
-
