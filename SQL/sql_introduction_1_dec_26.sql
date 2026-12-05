@@ -37,6 +37,9 @@ ALTER TABLE Students ADD email VARCHAR(100);
 select * from students_data;
 
 
+
+
+
 alter table students MODIFY age SMALLINT;
 
 alter table students rename students_data;
@@ -60,10 +63,110 @@ insert into students_data (student_id,student_name,age,city,marks,mo_no) values 
 INSERT INTO students_data(student_id,student_name,age,city,marks,mo_no) VALUES (3,"yash",25,"surat",93.50,1234567890);
 
 
+insert into students_data(student_id, student_name, age, city, marks, mo_no) values (8,"neel",35,"varacha",65,null);
+
 delete from students_data
 where student_name = "yash";
 
 
 select * from students_data;
 
+
+
+use red_and_white;
+
+
+insert into students_data(student_id, student_name, age, city, marks, mo_no)
+values 
+(9,"rajk",3,"althan",85,1011111111),
+(10,"hir",70,"surat",75,0101010101),
+(11,"arav",20,"anand",84,1212121412);
+
+
+
+
+select * from students_data where city = "surat";
+
+select * from students_data where city in("surat","anand");
+
+select * from students_data where city not in("surat","anand");
+
+
+select * from students_data where student_name like  '___i%';
+
+select student_name from students_data where mo_no is null;
+
+select * from students_data where mo_no is not null;
+
+
+UPDATE Students_data
+SET student_name = "arpit shukla"
+WHERE student_id = 6;
+
+
 select * from students_data;
+
+
+UPDATE Students_data
+SET city = 'Mumbai', marks = 88
+WHERE student_id = 5;
+
+
+delete from students_data
+where student_id = 4;
+
+
+
+use red_and_white;
+
+
+select * from students_data;
+
+
+
+#aggregate function
+
+select min(age) from students_data;
+
+select sum(marks) from students_data;
+
+
+
+select AVG(marks) from students_data;
+
+
+select COUNT(marks) from students_data;
+
+select city, COUNT(*) from students_data;
+
+
+select max(marks) from students_data;
+
+select city, count(student_name) from students_data group by city; 
+
+
+select city, max(marks) as max_marks_city
+from students_data
+group by city;
+
+#
+select city, min(marks) as max_marks_city
+from students_data
+where age >= 1
+group by city
+having  COUNT(city) >1;
+
+
+
+select city, sum(marks) as max_marks_city
+from students_data
+group by city;
+
+select city, AVG(marks) as max_marks_city
+from students_data
+group by city;
+
+select city, COUNT(*) as max_student_count
+from students_data
+group by city;
+
