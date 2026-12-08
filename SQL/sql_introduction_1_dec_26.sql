@@ -162,6 +162,8 @@ select city, sum(marks) as max_marks_city
 from students_data
 group by city;
 
+group by city;
+
 select city, AVG(marks) as max_marks_city
 from students_data
 group by city;
@@ -169,3 +171,45 @@ group by city;
 select city, COUNT(*) as max_student_count
 from students_data
 group by city;
+
+
+select city, COUNT(*) as max_student_count
+from students_data
+group by city;
+
+
+use red_and_white;
+
+select * from students_data;
+
+
+create table students 
+(student_id int primary key,
+student_name varchar(20),
+course_id int);
+
+select * from students;
+select * from courses;
+
+
+create table courses(
+    course_id int PRIMARY KEY,
+    course_name varchar(15)
+);
+
+
+insert into Students values (1,"rahul",)
+
+
+insert into courses values
+(101,'python'),
+(102,'c++'),
+(103,'sql'),
+(104,'EDA');
+
+
+
+INSERT INTO courses values(course_id,course_name) values (101,'python'),
+(102,'data science'),
+(103, 'Sql'),
+(104, 'EDA');
